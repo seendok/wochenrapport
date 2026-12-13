@@ -1,6 +1,6 @@
 # Wochen-Rapport – Rapporto settimanale
 
-A small web app for filling out the weekly work report (*Wochen-Rapport*) **in Italian** on an iPhone. It translates the report **into German** with DeepL, creates an **A4 PDF** like the paper form and sends it to **rapport@alne.ch** via Gmail.
+A small web app for filling out the weekly work report (*Wochen-Rapport*) **in Italian** on an iPhone. It translates the report **into German** with DeepL, creates an **A4 PDF** like the paper form.
 
 - No accounts, no database, no tracking. Report data exists only in the browser's memory and disappears when the page is refreshed or closed.
 - No build step: plain HTML/CSS/JavaScript. The only library is **jsPDF**, stored in the repo.
