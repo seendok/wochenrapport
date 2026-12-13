@@ -4,7 +4,7 @@
  * It never caches report data or translation requests.
  * → Increase VERSION after every change so phones get the update.
  */
-const VERSION = "v1.0.0";
+const VERSION = "v1.0.1";
 const CACHE = `wochenrapport-${VERSION}`;
 const ASSETS = [
   "./",

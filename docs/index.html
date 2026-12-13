@@ -34,7 +34,12 @@
 
       <div class="field">
         <label for="employee">Nome del lavoratore</label>
-        <input id="employee" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Nome e cognome">
+        <!-- To add or change names: copy one <option> line and edit the name twice -->
+        <select id="employee" required>
+          <option value="" disabled selected>Scegli il nome…</option>
+          <option value="Eljes Djelili">Eljes Djelili</option>
+          <option value="Hazbi Djelili">Hazbi Djelili</option>
+        </select>
       </div>
 
       <div class="field-row">

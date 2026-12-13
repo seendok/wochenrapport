@@ -89,6 +89,22 @@ input[type="text"], input[type="date"], textarea {
   outline: none;
   transition: border-color .12s;
 }
+select {
+  width: 100%;
+  min-height: var(--tap);
+  font: inherit; font-size: 18px; font-weight: 600;
+  color: var(--ink);
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2314284b' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+  border: 1.5px solid #b9c3d3;
+  border-radius: 12px;
+  padding: 12px 44px 12px 14px;
+  -webkit-appearance: none; appearance: none;
+  outline: none;
+}
+select:focus { border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(31,59,110,.15); }
+select.invalid { border-color: var(--danger); background-color: #fffafa; }
+select:invalid { color: #9aa5b5; }
+select option { color: var(--ink); }
 input[type="date"] {
   display: block;
   min-width: 0;

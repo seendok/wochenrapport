@@ -206,7 +206,7 @@
   /* ---------------- header fields ---------------- */
   function bindHeader() {
     const emp = $("#employee"), df = $("#date-from"), dt = $("#date-to"), no = $("#report-no"), rem = $("#remarks");
-    emp.addEventListener("input", () => { state.employee = emp.value; emp.classList.remove("invalid"); changed(); });
+    emp.addEventListener("change", () => { state.employee = emp.value; emp.classList.remove("invalid"); changed(); });
     no.addEventListener("input", () => { state.no = no.value; changed(); });
     rem.addEventListener("input", () => { state.remarks = rem.value; autoGrow(rem); changed(); });
     df.addEventListener("change", () => {
@@ -245,7 +245,7 @@
     let firstBad = null;
     const mark = (el) => { el.classList.add("invalid"); if (!firstBad) firstBad = el; };
 
-    if (!state.employee.trim()) { problems.push("Inserisci il <b>nome del lavoratore</b>."); mark($("#employee")); }
+    if (!state.employee.trim()) { problems.push("Scegli il <b>nome del lavoratore</b>."); mark($("#employee")); }
     const a = fromISO(state.from), b = fromISO(state.to);
     if (!a) { problems.push("Inserisci la <b>data di inizio</b>."); mark($("#date-from")); }
     if (!b) { problems.push("Inserisci la <b>data di fine</b>."); mark($("#date-to")); }
