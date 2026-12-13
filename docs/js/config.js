@@ -8,6 +8,6 @@
  * RECIPIENT: the address the report is sent to.
  */
 window.APP_CONFIG = {
-  TRANSLATE_URL: "https://wochenrapport-translate.YOUR-SUBDOMAIN.workers.dev/translate",
+  TRANSLATE_URL: "https://wochenrapport-translate.besardjelili.workers.dev/translate",
   RECIPIENT: "rapport@alne.ch"
 };
