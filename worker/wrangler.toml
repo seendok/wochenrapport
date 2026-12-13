@@ -1,0 +1,16 @@
+name = "wochenrapport-translate"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Your GitHub Pages address (origin only – no path, no trailing slash).
+ALLOWED_ORIGINS = "https://YOUR-GITHUB-USERNAME.github.io"
+# "true" = Swiss spelling (ss instead of ß)
+SWISS_SPELLING = "true"
+
+# The DeepL key is a SECRET – never put it in this file. Set it with:
+#   npx wrangler secret put DEEPL_API_KEY
+
+[observability]
+enabled = false

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14284b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rapporto">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Rapporto settimanale</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">Rapporto settimanale</span>
+        <span class="brand-sub">Wochen-Rapport</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ STEP 1: ITALIAN INPUT ============ -->
+  <main id="view-form" class="view">
+    <section class="card">
+      <h2 class="card-title">Dati del rapporto</h2>
+
+      <div class="field">
+        <label for="employee">Nome del lavoratore</label>
+        <input id="employee" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="Nome e cognome">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="date-from">Data di inizio</label>
+          <input id="date-from" type="date">
+        </div>
+        <div class="field">
+          <label for="date-to">Data di fine</label>
+          <input id="date-to" type="date">
+        </div>
+      </div>
+
+      <div class="field field-narrow">
+        <label for="report-no">Numero rapporto <span class="optional">(facoltativo)</span></label>
+        <input id="report-no" type="text" inputmode="numeric" autocomplete="off" placeholder="No.">
+      </div>
+    </section>
+
+    <h2 class="section-heading">Lavori della settimana</h2>
+    <p class="hint">Per ogni giorno: luogo di lavoro, lavori eseguiti e ore. Usa «+ Aggiungi lavoro» se nello stesso giorno hai lavorato in più posti.</p>
+
+    <div id="days"></div>
+
+    <section class="card">
+      <div class="field">
+        <label for="remarks">Osservazioni</label>
+        <textarea id="remarks" rows="3" placeholder="Note (facoltativo)"></textarea>
+      </div>
+    </section>
+
+    <section class="card total-card">
+      <span>Ore totali</span>
+      <strong id="total-inline">0</strong>
+    </section>
+
+    <div id="form-error" class="alert alert-error" role="alert" hidden></div>
+
+    <button id="btn-translate" class="btn btn-primary btn-xl" type="button">
+      <span class="btn-label">Traduci in tedesco</span>
+    </button>
+
+    <button id="btn-reset" class="btn btn-link" type="button">Cancella tutto e ricomincia</button>
+
+    <p class="privacy-note">
+      🔒 I dati restano solo su questo telefono e non vengono salvati.
+      Chiudendo o ricaricando la pagina vengono cancellati.
+    </p>
+  </main>
+
+  <!-- ============ STEP 2: GERMAN PREVIEW ============ -->
+  <main id="view-preview" class="view" hidden>
+    <button id="btn-back" class="btn btn-secondary" type="button">← Modifica (italiano)</button>
+
+    <div class="alert alert-ok">✓ Traduzione completata. Controlla il rapporto in tedesco qui sotto.</div>
+
+    <div class="paper-wrap">
+      <div id="paper" class="paper" lang="de"></div>
+    </div>
+
+    <section class="send-box">
+      <h2 class="card-title">Invia a <span class="mail">rapport@alne.ch</span></h2>
+
+      <button id="btn-share" class="btn btn-primary btn-xl" type="button">PDF per E-Mail senden</button>
+      <p class="hint small" id="share-help">
+        Si apre il menu «Condividi»: scegli <b>Gmail</b>. Il PDF è già allegato.
+        Nel campo «A» scrivi <b>rapport</b> e scegli <b>rapport@alne.ch</b>.
+        <button id="btn-copy-mail" class="btn-inline" type="button">Copia indirizzo</button>
+      </p>
+
+      <details class="alt-box" id="alt-box">
+        <summary>Alternativa: Gmail con destinatario già inserito</summary>
+        <ol class="steps">
+          <li>
+            <button id="btn-download" class="btn btn-secondary" type="button">1. Scarica il PDF</button>
+            <span class="hint small">Il PDF viene salvato in «File» → «Download».</span>
+          </li>
+          <li>
+            <button id="btn-gmail" class="btn btn-secondary" type="button">2. Apri Gmail</button>
+            <span class="hint small">Destinatario e oggetto sono già compilati. Tocca la graffetta 📎 e allega il PDF da «Download».</span>
+          </li>
+        </ol>
+      </details>
+
+      <button id="btn-view-pdf" class="btn btn-link" type="button">Mostra il PDF</button>
+      <div id="send-status" class="alert" role="status" hidden></div>
+    </section>
+  </main>
+
+  <!-- Bottom bar (form view only, hidden while keyboard is open) -->
+  <div id="bottombar" class="bottombar">
+    <div class="bottombar-inner">
+      <div class="bb-total"><span>Ore totali</span><strong id="total-bar">0</strong></div>
+      <button id="btn-translate-bar" class="btn btn-primary" type="button">Traduci in tedesco</button>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="loading" hidden>
+    <div class="loading-box" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Traduzione in corso…</p>
+    </div>
+  </div>
+
+  <template id="tpl-day">
+    <section class="card day">
+      <div class="day-head">
+        <h3 class="day-name"></h3>
+        <span class="day-date"></span>
+        <span class="day-sum"></span>
+      </div>
+      <div class="entries"></div>
+      <button class="btn btn-add" type="button">+ Aggiungi lavoro</button>
+    </section>
+  </template>
+
+  <template id="tpl-entry">
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-no"></span>
+        <button class="btn-remove" type="button" aria-label="Rimuovi lavoro">✕ Rimuovi</button>
+      </div>
+      <div class="field">
+        <label>Luogo di lavoro</label>
+        <input class="in-place" type="text" list="places-list" autocomplete="off" autocapitalize="sentences" placeholder="es. Cantiere Via Roma, Zurigo">
+      </div>
+      <div class="field">
+        <label>Lavori eseguiti</label>
+        <textarea class="in-work" rows="2" autocapitalize="sentences" placeholder="es. Posa piastrelle in bagno"></textarea>
+      </div>
+      <div class="field field-hours">
+        <label>Ore</label>
+        <input class="in-hours" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+  </template>
+
+  <datalist id="places-list"></datalist>
+
+  <script src="vendor/jspdf.umd.min.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/translate.js" defer></script>
+  <script src="js/pdf.js" defer></script>
+  <script src="js/share.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
